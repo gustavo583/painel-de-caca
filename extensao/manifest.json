@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Painel de caça PokeIdle",
+  "version": "1.4.0",
+  "description": "Mostra shinys, abates e drops das suas contas. Só lê o que o jogo já recebe: não clica e não joga. Envia o resumo só para o seu próprio app, se você ligar.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "fundo.js"
+  },
+  "action": {
+    "default_title": "Abrir o painel"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://pokeidle.io/*"
+      ],
+      "js": [
+        "leitor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://pokeidle.io/*"
+      ],
+      "js": [
+        "ponte.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://seu-painel.vercel.app; form-action 'none'; base-uri 'none'"
+  }
+}
